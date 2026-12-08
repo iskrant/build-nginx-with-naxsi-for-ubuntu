@@ -202,7 +202,7 @@ NGINX_PACKAGE_VARIANT="${NGINX_PACKAGE_VARIANT:-default}"
 case "$NGINX_PACKAGE_VARIANT" in
     default)
         NGINX_PACKAGE_NAME="nginx"
-        NGINX_PACKAGE_RELEASE="1~ubuntu${UBUNTU_RELEASE}"
+        NGINX_PACKAGE_RELEASE="2~ubuntu${UBUNTU_RELEASE}"
         NGINX_REPO_COMPONENT="main"
         ;;
     oldcpu)
@@ -215,7 +215,7 @@ case "$NGINX_PACKAGE_VARIANT" in
             exit 1
         fi
         NGINX_PACKAGE_NAME="nginx"
-        NGINX_PACKAGE_RELEASE="1~ubuntu${UBUNTU_RELEASE}~oldcpu"
+        NGINX_PACKAGE_RELEASE="2~ubuntu${UBUNTU_RELEASE}~oldcpu"
         NGINX_REPO_COMPONENT="oldcpu"
         ;;
     *)
@@ -311,7 +311,7 @@ python3 -c 'import json, sys, yaml; json.dump(yaml.safe_load(sys.stdin), sys.std
     if [ -n "$config_dest" ]; then
         pwd
         mkdir -p "$(dirname "$config_dest")"
-        cp -arf "modules/$name/$config" "$config_dest"
+        cp -aT "modules/$name/$config" "$config_dest"
     fi
 
     # CREATE CONFIGS FOR LOADING MODULES
@@ -352,6 +352,7 @@ ln -sf -T /usr/lib/nginx/modules /usr/share/nginx/modules
 : > checkinstall-files-to-add
 
 find nginx_configs -type f | sed 's/^nginx_configs//' >> checkinstall-files-to-add
+find /etc/nginx/naxsi_rules -type d -o -type f >> checkinstall-files-to-add
 find /usr/share/nginx/modules-available -type f >> checkinstall-files-to-add
 find /etc/nginx/modules-enabled -type l >> checkinstall-files-to-add
 # See NGINX_BUILD_ARGS in Dockerfile

@@ -15,6 +15,14 @@ Custom package is set to have version with "10" prefix over actual nginx version
 
 # Usage
 
+NAXSI uses the latest GitHub release (currently 1.8). The package ships the full
+rules directory at `/etc/nginx/naxsi_rules`, including `naxsi_core.rules` and
+the optional OWASP CRS rules under `crs/`. Existing include paths remain valid.
+CRS is not enabled automatically: follow the
+[NAXSI documentation](https://wargio.github.io/naxsi/) to include the desired
+rules manually, then run `nginx -t` before reloading. Review blocking behavior
+before enabling CRS on production sites.
+
 ```bash
 BASE_IMAGE="ubuntu:24.04"
 UBUNTU_RELEASE="24.04"
